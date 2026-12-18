@@ -232,6 +232,7 @@ or aliases."
 (setq trash-directory nil) ; make `trashed' compliant
 (setq history-delete-duplicates t)
 (setq history-length 1000)
+(setq message-log-max 10000)
 (setq dabbrev-case-replace nil)
 (setq xref-search-program 'ripgrep)
 (setq mode-line-collapse-minor-modes t)
@@ -261,7 +262,6 @@ or aliases."
 (setq dired-auto-revert-buffer #'dired-directory-changed-p)
 (setq confirm-kill-emacs 'y-or-n-p)
 
-(global-visual-wrap-prefix-mode 1)
 (global-completion-preview-mode 1)
 
 (setq use-dialog-box nil)
@@ -633,7 +633,6 @@ at the values with which this function was called."
   (add-to-list 'org-export-backends 'md)
 
   (add-hook 'org-mode-hook #'org-indent-mode)
-  (add-hook 'org-mode-hook #'visual-wrap-prefix-mode)
 
   (defun auto-org-babel-tangle-config ()
     "Automatically tangle emacs config from config.org."
