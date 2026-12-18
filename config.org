@@ -494,7 +494,7 @@ at the values with which this function was called."
 
 (use-package evil-org-agenda
   :ensure nil
-  :hook (org-agenda-mode . evil-org-agenda-mode)
+  :after org-agenda
   :config
   (evil-org-agenda-set-keys))
 
