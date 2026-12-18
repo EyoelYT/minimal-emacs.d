@@ -4372,11 +4372,7 @@ delete."
 
 (with-eval-after-load 'org
   (define-key org-src-mode-map (kbd "C-c C-c") 'org-edit-src-exit)
-  (define-key org-mode-map (kbd "C-c C-'") 'org-edit-special)
-  (define-key org-mode-map (kbd "C-<return>") '+org/insert-item-below)
-  (define-key org-mode-map (kbd "C-S-<return>") '+org/insert-item-above)
-  (define-key org-mode-map [C-return] '+org/insert-item-below)
-  (define-key org-mode-map [C-S-return] '+org/insert-item-above))
+  (define-key org-mode-map (kbd "C-c C-'") 'org-edit-special))
 
 (with-eval-after-load 'evil-collection-org
   (evil-define-key '(insert replace emacs) org-mode-map (kbd "C-e") 'org-end-of-line)
@@ -4398,8 +4394,8 @@ delete."
 (with-eval-after-load 'evil-org
   (evil-define-key '(normal) org-mode-map (kbd "C-S-<tab>") 'org-shifttab)
   (evil-define-key '(normal) org-mode-map (kbd "S-<tab>") 'ey/org-cycle-subtree-recursively)
-  (evil-define-key 'normal 'evil-org-mode (kbd "C-<return>") '+org/insert-item-below)
-  (evil-define-key 'normal 'evil-org-mode (kbd "C-S-<return>") '+org/insert-item-above))
+  (evil-define-key '(normal insert emacs) 'evil-org-mode (kbd "C-<return>") '+org/insert-item-below)
+  (evil-define-key '(normal insert emacs) 'evil-org-mode (kbd "C-S-<return>") '+org/insert-item-above))
 
 (define-leader-keys
   "o A"   'org-agenda
