@@ -3478,6 +3478,12 @@ are normalized to charwise."
     (browse-url (concat "https://www.google.com/search?q=" (url-hexify-string query))))
    (t
     (browse-url (concat "https://www.google.com/search?q=" (url-hexify-string query) "&udm=50&ie=UTF-8")))))
+
+(defun simp-ex ()
+  (interactive)
+  (insert "Simple explanations with simple examples please"))
+
+(keymap-global-set "C-S-o" 'simp-ex)
 #+end_src
 
 ** Find file under selection
