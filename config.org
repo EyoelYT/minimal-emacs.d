@@ -5199,6 +5199,81 @@ Modes derived from an element of this list are also excluded."
                                         (nntp "news.yhetil.org"))))
 #+end_src
 
+* LLMs
+
+** Ellama
+#+begin_src emacs-lisp :tangle post-init.el
+(use-package ellama
+  :ensure t
+  :defer t
+  :config
+  (setopt ellama-major-mode 'markdown-ts-mode
+          ellama-auto-scroll t
+          ellama-provider (make-llm-ollama
+                           :chat-model "qwen3.6"
+                           :embedding-model "qwen3.6"))
+  (make-llm-ollama
+   :chat-model "gemma4"
+   :embedding-model "gemma4")
+  (ellama-context-header-line-global-mode 1)
+  (ellama-session-header-line-global-mode 1))
+
+(define-leader-keys
+  "o l e" #'ellama)
+#+end_src
+
+** Gptel
+#+begin_src emacs-lisp :tangle post-init.el
+(use-package gptel
+  :ensure t
+  :defer t
+  :config
+  (setq gptel-backend (gptel-make-ollama "Ollama-Qwen"
+                        :host "localhost:11434"
+                        :stream t
+                        :models '(qwen3.6))
+        gptel-log-level 'info
+        gptel-default-mode #'org-mode
+        gptel-prompt-prefix-alist '((markdown-mode . "")
+                                    (org-mode . "")
+                                    (text-mode . ""))
+        gptel-response-prefix-alist '((markdown-mode . "### ")
+                                      (org-mode . "*** ")
+                                      (text-mode . "### "))
+        ;; gptel-default-mode 'org-mode
+        gptel-use-header-line t
+        gptel-track-media t
+        gptel-org-convert-response t
+        gptel-expert-commands t)
+
+  (gptel-make-ollama "Ollama-Gemma4"
+    :host "localhost:11434"
+    :stream t
+    :models '(gemma4)))
+
+(use-package gptel-quick
+  :ensure (:host github :repo "karthink/gptel-quick")
+  :defer t)
+
+(autoload 'gptel-org-set-topic "gptel-org" nil t)
+(autoload 'gptel-org-set-properties "gptel-org" nil t)
+
+(use-package gptel-agent
+  :ensure t
+  :defer t)
+
+(define-leader-keys
+  "o l a" #'gptel-add
+  "o l q" #'gptel-quick
+  "o l f" #'gptel-add-file
+  "o l l" #'gptel
+  "o l s" #'gptel-send
+  "o l m" #'gptel-menu
+  "o l r" #'gptel-rewrite
+  "o l o" #'gptel-org-set-topic
+  "o l O" #'gptel-org-set-properties)
+#+end_src
+
 * Proj Packages
 org clock to csv for example
 #+begin_src emacs-lisp
